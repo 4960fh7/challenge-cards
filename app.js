@@ -4,6 +4,10 @@
   const STORAGE_KEY = "place-cards/v1";
   const NO_LOCATION_KEY = "place-cards/no-location";
   const RESORT_THRESHOLD_M = 25;
+  // Place names appear on the map from this zoom level on (larger = closer).
+  const LABEL_MIN_ZOOM = 14;
+  // Side padding of .pin-label in style.css, in pixels.
+  const LABEL_PADDING = 3;
   const RESULT_TEXT = { success: "Success", fail: "Failed" };
   const LEAFLET_JS = {
     src: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
@@ -280,7 +284,11 @@
     fitAll();
     renderMarkers();
     drawPosition();
-    new ResizeObserver(() => map.invalidateSize()).observe($("map"));
+    map.on("zoomend", layoutLabels);
+    new ResizeObserver(() => {
+      map.invalidateSize();
+      layoutLabels();
+    }).observe($("map"));
   }
 
   function fitAll() {
@@ -300,7 +308,12 @@
     const size = done ? 28 : status === "open" ? 36 : 48;
     return window.L.divIcon({
       className: `pin pin-${status}`,
-      html: icon({ success: "check", fail: "x" }[status] ?? "map-pin"),
+      html: el(
+        "div",
+        { className: "pin-content" },
+        icon({ success: "check", fail: "x" }[status] ?? "map-pin"),
+        el("span", { className: "pin-label", hidden: true }, place.name),
+      ),
       iconSize: [size, size],
       // The tip of the pin sits at y = 22 of its 24-unit drawing.
       iconAnchor: [size / 2, done ? size / 2 : (size * 22) / 24],
@@ -312,6 +325,84 @@
     for (const place of mapPlaces) {
       const isActive = markerStatus(place) === "active";
       markers.get(place.id).setIcon(pinIcon(place)).setZIndexOffset(isActive ? 1000 : 0);
+    }
+    layoutLabels();
+  }
+
+  /**
+   * Place each name next to its pin where it covers no pin and no other name.
+   * A name with no free spot stays hidden until the player zooms in further.
+   *
+   * Greedy first fit: O(n^2) time and O(n) space for n places. An optimal
+   * placement is NP-hard, and n is small. Relative positions only change with
+   * the zoom level, so names do not jump while the map is being panned.
+   */
+  function layoutLabels() {
+    // While the List page is hidden nothing can be measured; showing it triggers a resize.
+    if (!map || !$("map").offsetWidth) return;
+    const visible = map.getZoom() >= LABEL_MIN_ZOOM;
+    const items = mapPlaces.map((place) => {
+      const marker = markers.get(place.id);
+      const { iconSize, iconAnchor } = marker.options.icon.options;
+      const point = map.latLngToLayerPoint(marker.getLatLng());
+      const element = marker.getElement();
+      const label = element.querySelector(".pin-label");
+      label.hidden = !visible;
+      label.style.width = "";
+      const size = iconSize[0];
+      const left = point.x - iconAnchor[0];
+      const top = point.y - iconAnchor[1];
+      // The drawn pin is narrower than its square icon.
+      const inset = size / 6;
+      return {
+        label,
+        // Labels are positioned from inside the pin's border.
+        left: left + element.clientLeft,
+        top: top + element.clientTop,
+        priority: { active: 0, open: 1 }[markerStatus(place)] ?? 2,
+        pin: { x1: left + inset, y1: top, x2: left + size - inset, y2: top + size },
+      };
+    });
+    if (!visible) return;
+
+    // A wrapped name is narrower than its box; measure the text itself so that
+    // the name sits right beside its pin. Read everything first, then write.
+    const range = document.createRange();
+    for (const item of items) {
+      range.selectNodeContents(item.label);
+      item.width = Math.ceil(range.getBoundingClientRect().width) + 2 * LABEL_PADDING + 1;
+      item.height = item.label.offsetHeight;
+    }
+    for (const item of items) item.label.style.width = `${item.width}px`;
+    const taken = items.map((item) => item.pin);
+    const isFree = (box) =>
+      taken.every((other) => box.x2 <= other.x1 || box.x1 >= other.x2 || box.y2 <= other.y1 || box.y1 >= other.y2);
+
+    for (const { label, left, top, width, height, pin } of items.sort((a, b) => a.priority - b.priority)) {
+      const gap = 1;
+      const middleX = (pin.x1 + pin.x2 - width) / 2;
+      const middleY = (pin.y1 + pin.y2 - height) / 2;
+      const right = pin.x2 + gap;
+      const before = pin.x1 - gap - width;
+      const above = pin.y1 - gap - height;
+      const below = pin.y2 + gap;
+      const spot = [
+        [right, middleY],
+        [before, middleY],
+        [middleX, below],
+        [middleX, above],
+        [right, pin.y1 - height / 2],
+        [right, pin.y2 - height / 2],
+        [before, pin.y1 - height / 2],
+        [before, pin.y2 - height / 2],
+      ]
+        .map(([x, y]) => ({ x1: x, y1: y, x2: x + width, y2: y + height }))
+        .find(isFree);
+      label.hidden = !spot;
+      if (!spot) continue;
+      taken.push(spot);
+      label.style.left = `${spot.x1 - left}px`;
+      label.style.top = `${spot.y1 - top}px`;
     }
   }
 
@@ -461,12 +552,25 @@
 
   // --------------------------------------------------------------- card page
 
+  /** Split text into strings and links; a link is written as [text](https://...). */
+  function withLinks(text) {
+    const parts = [];
+    let end = 0;
+    for (const match of text.matchAll(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g)) {
+      const [source, label, href] = match;
+      parts.push(text.slice(end, match.index), el("a", { href, target: "_blank", rel: "noopener noreferrer" }, label));
+      end = match.index + source.length;
+    }
+    parts.push(text.slice(end));
+    return parts;
+  }
+
   function cardFront(place) {
     return el(
       "article",
       { className: "card card-front" },
       el("h2", {}, place.name),
-      el("p", { className: "card-body" }, place.description),
+      el("p", { className: "card-body" }, ...withLinks(place.description)),
     );
   }
 

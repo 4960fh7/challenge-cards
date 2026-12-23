@@ -10,6 +10,7 @@
  *   ticket       true: "requires a ticket" is shown before the player presses Start
  *   purchase     true: "requires purchasing items" is shown before Start
  *   description  the challenge, shown after Start; write \n for a line break
+ *                and [text](https://...) for a link
  */
 window.GAME = {
   places: [
@@ -137,7 +138,7 @@ window.GAME = {
       lng: 4.8635713,
       ticket: false,
       purchase: false,
-      description: "One player read the map and route with no time limit and then follow the route without the map. The other player use the map to check whether he is wrong. \nBoth members have one attempt only.",
+      description: "One player read [the map](https://drive.google.com/file/d/1QfVq4BN2M8eGOKGjMt9OtiB8drvJhIh9/view?usp=sharing) and route with no time limit and then follow the route without the map. The other player use the map to check whether he is wrong. \nBoth members have one attempt only.",
     },
     {
       id: "the-upside-down-amsterdam",
