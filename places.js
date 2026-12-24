@@ -21,7 +21,7 @@ window.GAME = {
       lng: 4.8812053,
       ticket: true,
       purchase: false,
-      description: "One player take photos of three paintings, including two drawn by Vincent Van Gogh and one drawn by others. The other player must identify the painting that was not drawn by Vincent Van Gogh. \nIf you fail, you may try again with three completely different paintings.",
+      description: "Van Gogh Museum holds the world's largest collection of artworks by Vincent van Gogh, with more than 200 paintings and drawings. It also contains artworks from many other artists that influenced him or shared his circle.\nIn the museum, one player take photos of three paintings, including two drawn by Vincent Van Gogh and one drawn by others. The other player must identify the painting that was not drawn by Vincent Van Gogh. \nIf you fail, you may try again with three completely different paintings.",
     },
     {
       id: "mr-j-j-van-der-veldebrug",
@@ -30,7 +30,7 @@ window.GAME = {
       lng: 4.9106885,
       ticket: false,
       purchase: false,
-      description: "Estimate the length of Mr. J.J. van der Veldebrug. You can walk through the bridge at most once. You may not use your phone from now until you guess. \nIf your answer is not within 20% of its actual length, this challenge is failed.",
+      description: "Mr. J.J. van der Veldebrug has its outstanding look with its open tubular truss design. Opened in 1992, the crossing combines two arch spans with a bascule span to let boats pass while keeping foot and bike traffic moving. \nEstimate the length of Mr. J.J. van der Veldebrug. You can walk through the bridge at most once. You may not use your phone from now until you guess. \nIf your answer is not within 20% of its actual length, this challenge is failed.",
     },
     {
       id: "rijksmuseum",
@@ -39,7 +39,7 @@ window.GAME = {
       lng: 4.8852188,
       ticket: true,
       purchase: false,
-      description: "Before entering a room (that you have not entered before), predict if \n(a) the room contains at least one painting with more than 15 people in the painting, \n(b) there are more than 15 visitors in that room, \n(c) both of above or \n(d) none of above. \nIf you fail, you may try again in another room. You can not see the map until you answered correctly.",
+      description: "Rijksmuseum, the national museum of the Netherlands, houses the world’s largest collection of Dutch Golden Age art. In addition to functioning as an art gallery, it also presents over 800 years of Dutch history through paintings, ship models, weapons, and everyday objects. \nEnter the museum. However, before entering a room (that you have not entered before), predict if \n(a) the room contains at least one painting with more than 15 people in the painting, \n(b) there are more than 15 visitors in that room, \n(c) both of above or \n(d) none of above. \nIf you fail, you may try again in another room. You can not see the map of the museum until you answered at least one correctly.",
     },
     {
       id: "booking-com",
@@ -48,7 +48,7 @@ window.GAME = {
       lng: 4.9099553,
       ticket: false,
       purchase: false,
-      description: "Booking.com head office moved to its current location in 2023. From its new location, go to its previous head office. \nYou can use the map only when you are within 100 meters of its current head office.",
+      description: "Booking.com is one of the world's largest online travel platforms, with its head office in Amsterdam. It moved its head office to current location in 2023. \nFrom its new location, go to its previous head office. \nYou can use the map only when you are within 100 meters of its current head office.",
     },
     {
       id: "oba-oosterdok",
@@ -57,7 +57,7 @@ window.GAME = {
       lng: 4.9083853,
       ticket: false,
       purchase: false,
-      description: "Go to the 7th floor of OBA Oosterdok and search for the location where the previous challenge accomplished. \nIf you can not find it, or can not see from here, this challenge is failed.",
+      description: "OBA Oosterdok is the central branch of the Amsterdam Public Library. In addition to serving as a civic library, it also stands out for blending the bulding with public viewpoints and cultural spaces. \nGo to the 7th floor of OBA Oosterdok and observe for the location where your previous challenge accomplished. \nIf you can not find the location, can not see it from here, or does not exist (you haven't complete any challenge before this one), this challenge is failed.",
     },
     {
       id: "centraal-station",
@@ -66,7 +66,7 @@ window.GAME = {
       lng: 4.8994265,
       ticket: false,
       purchase: false,
-      description: "Take any ferry from Centraal Station. You can not take the same route back.",
+      description: "Amsterdam Centraal is a Neo-Gothic and Renaissance Revival monument built on three artificial islands supported by 8,687 wooden piles. The ferries departing from behind Amsterdam Centraal stand out for being a free, turn-up-and-go public transit crossing over the River IJ into Amsterdam Noord. \nTake any ferry from Centraal Station. You can not take the same route back.",
     },
     {
       id: "albert-heijn-any-branch",
@@ -75,7 +75,7 @@ window.GAME = {
       lng: 4.8902179,
       ticket: false,
       purchase: true,
-      description: "Both players (going separately) buy anything within € 0.5 to € 1 in Albert Heijn. You can not communicate beforehand. \nIf your items have the same price, this challenge is failed. \nIf failed, you can try again at another branch store.",
+      description: "Albert Heijn is the Netherlands' largest supermarket chain. \nEnter any branch store, and both players (going separately) should buy something within € 0.5 to € 1 in Albert Heijn. \nIf your items have the same price, this challenge is failed. You can not communicate beforehand. \nIf failed, you can try again at another branch store.",
     },
     {
       id: "heineken-experience",
@@ -84,7 +84,7 @@ window.GAME = {
       lng: 4.8918249,
       ticket: false,
       purchase: true,
-      description: "Drink Heineken Beer at Heineken Experience. \n(You can buy Heineken at other places if you don't want to buy the tickets to the tour.)",
+      description: "The Heineken Experience is an interactive, self-guided brand attraction set inside Heineken's original historic brewery. \nDrink Heineken Beer at Heineken Experience. \n(You can buy Heineken at other places if you don't want to buy the tickets to the tour.)",
     },
     {
       id: "hema-any-branch",
@@ -93,7 +93,7 @@ window.GAME = {
       lng: 4.8942681,
       ticket: false,
       purchase: true,
-      description: "Buy Tompouce at HEMA. You can not search or look up for its meaning or translation.",
+      description: "HEMA a beloved Dutch variety store chain born right in Amsterdam. It is famous for traditional Dutch treats, including Rookworst, Tompouce and Stroopwafels. \nBuy Tompouce at HEMA. You can not search or look up for its meaning or translation.",
     },
     {
       id: "beurs-van-berlage",
@@ -102,7 +102,7 @@ window.GAME = {
       lng: 4.8961713,
       ticket: false,
       purchase: false,
-      description: "Guess the year BEURS VAN BERLAGE was built. You can not use your phone, but you can walk around the building for clues. \nYou have one attempt only.",
+      description: "Beurs van Berlage, designed as a \"People's Palace\", used to be a commodities exchange and now serves as a public venue for exhibitions and cultural events. Berlage designed the building with exposed red brick, iron and steel trusses, and open spatial planning, to bring the honesty of materials to the public's eyes. The building strongly influenced the Amsterdam School and early European modernism. \nGuess the year BEURS VAN BERLAGE was built. You can not use your phone, but you can walk around the building for clues. \nYou have one attempt only.",
     },
     {
       id: "national-holocaust-names-monument",
@@ -111,7 +111,7 @@ window.GAME = {
       lng: 4.9049355,
       ticket: false,
       purchase: false,
-      description: "Identify which four Hebrew alphabets are sculptured at National Holocaust Names Monument. You can not use your phone other than looking at the hebrew alphabets. \nYou have one attempt only. \nIf you have two or more mistakes, this challenge is failed.",
+      description: "National Holocaust Names Monument has more than 100,000 Named Bricks inscribed with the names of Dutch Jewish, Sinti, and Roma victims who have no marked grave. \nIdentify which four Hebrew alphabets are sculptured at National Holocaust Names Monument. You can not use your phone other than looking at the hebrew alphabets. \nIf you make two or more mistakes, this challenge is failed. You have one attempt only.",
     },
     {
       id: "mcdonald-s-any-branch",
@@ -129,7 +129,7 @@ window.GAME = {
       lng: 4.8540983,
       ticket: false,
       purchase: false,
-      description: "Visit Westerpark West and make any AI agent guess where you are. Your prompt can only contain ASCII letters and can not include the words \"Westerpark\" and \"West\". \nIf the response from AI agent does not contain \"Westerpark West\", this challenge is failed. \nYou have one attempt only.",
+      description: "Visit Westerpark West and make any AI agent guess where you are. Your prompt can only contain ASCII letters and can not include the words \"Westerpark\" and \"West\". \nIf the response from AI agent does not contain \"Westerpark West\", this challenge is failed. You have one attempt only.",
     },
     {
       id: "rosarium-vondelpark",
@@ -138,7 +138,7 @@ window.GAME = {
       lng: 4.8635713,
       ticket: false,
       purchase: false,
-      description: "One player read [the map](https://drive.google.com/file/d/1QfVq4BN2M8eGOKGjMt9OtiB8drvJhIh9/view?usp=sharing) and route with no time limit and then follow the route without the map. The other player use the map to check whether he is wrong. \nBoth members have one attempt only.",
+      description: "The Rosarium in Vondelpark stands out for its structured rose beds tucked inside a romantic 19th-century park. Its geometric hexagonal layout contains 80 hexagonal flower beds, with 63 dedicated to roses. \nIn the park, one player read [the map](https://drive.google.com/file/d/1QfVq4BN2M8eGOKGjMt9OtiB8drvJhIh9/view?usp=sharing) and route with no time limit and then follow the route without the map. The other player use the map to check whether he is wrong. \nBoth members have one attempt only.",
     },
     {
       id: "the-upside-down-amsterdam",
@@ -147,7 +147,7 @@ window.GAME = {
       lng: 4.8930739,
       ticket: true,
       purchase: false,
-      description: "For an upside down room, each player has 3 minutes to memorize the room detail and design three questions about the room. After 3 minutes, leave the room and answer the other's questions. \nIf any answer is wrong, go to the next room to do the challenge again.",
+      description: "The Upside Down Amsterdam bills itself as Europe’s largest interactive social media and illusion museum. It reimagines Dutch culture and identity through surreal, modern sets. \nFor an upside down room, each player has 3 minutes to memorize the room detail and design three questions about the room. After 3 minutes, leave the room and answer the other's questions. \nIf any answer is wrong, go to the next room to do the challenge again.",
     },
     {
       id: "university-of-amsterdam",
@@ -156,7 +156,7 @@ window.GAME = {
       lng: 4.9557263,
       ticket: false,
       purchase: false,
-      description: "Find the informatics institute building \"LAB42\".",
+      description: "University of Amsterdam placed 60th in the QS World University Rankings 2027. \nFind the informatics institute building \"LAB42\". You can not use any maps.",
     },
     {
       id: "de-oude-kerk",
@@ -165,7 +165,7 @@ window.GAME = {
       lng: 4.8982046,
       ticket: false,
       purchase: false,
-      description: "De Oude Kerk is situated in the center of the Red Light Area. Find a red(-ish) light inside the church.",
+      description: "De Oude Kerk is Amsterdam’s oldest standing building. Sitting at Oudekerksplein in the heart of Amsterdam’s old center, it is surrounded by the Red Light District. \nFind a red(-ish) light inside the church.",
     },
     {
       id: "magere-brug",
@@ -174,7 +174,7 @@ window.GAME = {
       lng: 4.9023824,
       ticket: false,
       purchase: false,
-      description: "Amsterdam has more than 12 hundred bridges. Within the next 30 minutes, walk pass at least 1% (12) of the bridges. \nYou have one attempt only.",
+      description: "Amsterdam has more than 12 hundred bridges. Among them, Magere Brug (Skinny Bridge) is Amsterdam's most famous wooden drawbridge. It used to be so narrow that two pedestrians could barely pass each other when it was built in 1691. Its current structure was rebuilt in 1934, consisting two white wooden liftable leaves to let boats pass along the Amstel River. \nWithin the next 30 minutes, walk pass at least 1% (12) of the bridges. \nYou have one attempt only.",
     },
     {
       id: "de-dam",
@@ -183,7 +183,7 @@ window.GAME = {
       lng: 4.8924274,
       ticket: false,
       purchase: false,
-      description: "Generate a random number between 10 and 40. Walk in a square with the edges of that number of meters. \nIf you see or hear any tram during your walk, this challenge is failed. \nYou have infinite attempts.",
+      description: "De Dam is the historical and ceremonial heart of Amsterdam. The city literally takes its name from this spot. For more than 750 years, the square has served as Amsterdam's primary public gathering space for trade, civic life, fairs, and national events. \nGenerate a random number between 10 and 40. Walk in a square with the edges of that number of meters. \nIf you see or hear any tram during your walk, this challenge is failed. \nYou have infinite attempts.",
     },
     {
       id: "de-gooyer-windmill",
@@ -192,7 +192,7 @@ window.GAME = {
       lng: 4.9261881,
       ticket: false,
       purchase: false,
-      description: "Walk around the windmill as many times as the stations you pass on your way here from the location where the previous challenge accomplished.",
+      description: "De Gooyer stands out as the tallest wooden windmill in the Netherlands. It is also the only remaining corn mill still standing along Amsterdam's outer city walls and canals nowadays. \nWalk around the windmill as many times as the stations you pass on your way here from the location where the previous challenge accomplished.",
     },
     {
       id: "museum-rembrandthuis",
@@ -201,7 +201,7 @@ window.GAME = {
       lng: 4.9012349,
       ticket: false,
       purchase: false,
-      description: "Go to an eatery, a store, and a public space opened in 17th century. \nYou have 30 minutes. You have one attempt only.",
+      description: "Museum Rembrandthuis is the studio where Rembrandt van Rijn lived and worked from during the peak of his career. The museum lets you step inside the actual 17th-century Amsterdam residence nowadays. \nGo to an eatery, a store, and a public space opened in 17th century. \nYou have 30 minutes. You have one attempt only.",
     },
     {
       id: "christmas-village-amsterdam",
@@ -219,7 +219,7 @@ window.GAME = {
       lng: 4.893798,
       ticket: false,
       purchase: false,
-      description: "Take a photo of the Narrowest facade in Amsterdam. \nThe picture must contain the left, right, top and bottom edges of the facade, but must not contain its left and right neighbors. You can not zoom your camera.",
+      description: "The smalste gevel van Amsterdam is about 1.05 meters wide, barely wider than a standard front door. \nTake a photo of the Narrowest facade in Amsterdam. \nThe picture must contain the left, right, top and bottom edges of the facade, but must not contain its left and right neighbors. You can not zoom your camera.",
     },
     {
       id: "rokin-station",
@@ -228,7 +228,7 @@ window.GAME = {
       lng: 4.892471,
       ticket: false,
       purchase: false,
-      description: "Find a mobile telephone manufactured before year 2000 in Rokin station.",
+      description: "Rokin Station is not just a metro station; it is also an underground gallery of Amsterdam's history, showcasing thousands of archaeological artifacts. From prehistoric marine shells to modern everyday items, the findings spans Over 100,000 Years. \nFind a mobile telephone manufactured before year 2000 in Rokin station.",
     },
     {
       id: "kalverpassage",
@@ -246,7 +246,7 @@ window.GAME = {
       lng: 4.8974981,
       ticket: false,
       purchase: false,
-      description: "Pick any bike in the fietsenstalling and record a 30-second documentary video of it, by introducing and describing it in a similar way as Animal Planet.",
+      description: "Fietsenstalling Stationsplein is widely recognized as the world's first underwater bike garage, and holds space for 7,000 bicycles on a single level about nine meters below the surface. \nPick any bike in the fietsenstalling and record a 30-second documentary video of it, by introducing and describing it in a similar way as Animal Planet.",
     },
     {
       id: "chinatown",
@@ -255,7 +255,7 @@ window.GAME = {
       lng: 4.9002257,
       ticket: false,
       purchase: true,
-      description: "Taste any Asian food that is not from China.",
+      description: "Amsterdam's Chinatown is one of Europe's oldest Chinese neighborhoods. The Fo Guang Shan He Hua Temple on Zeedijk is the largest traditional Chinese palace-style Buddhist temple in Europe. In addition to chinese food, there are also a wide variety of pan-asian food nearby. \nTaste any Asian food that is not from China.",
     },
     {
       id: "rembrandt-monument",
@@ -264,7 +264,7 @@ window.GAME = {
       lng: 4.8965623,
       ticket: false,
       purchase: false,
-      description: "Rembrandt Monument used to have sculptures on the plaza, featuring the people from the painting \"The Night Watch\". \nThese sculptures no longer exists there, so choose any sculpture that used to stand here and imitate its actions.",
+      description: "Rembrandt Monument is Amsterdam's oldest surviving public statue. It used to have sculptures on the plaza, featuring the people from the painting \"The Night Watch\". \nThese sculptures are removed back in 2020 and no longer exists there, so choose any sculpture that used to stand here and imitate its actions.",
     },
     {
       id: "rainbow-scavenger-hunt",
